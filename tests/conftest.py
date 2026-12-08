@@ -15,13 +15,13 @@ if TYPE_CHECKING:
 
 def pytest_make_parametrize_id(
     config: pytest.Config,
-    val: Iterable[object] | Decimal | Path | object,
+    val: object,
     argname: str,
 ) -> str | None:
     if isinstance(val, dt.date):
         return val.isoformat()
     if isinstance(val, Iterable | Decimal | Path):
-        return str(val)
+        return str(cast("object", val))
     if callable(val):
         return val.__name__
     return None
