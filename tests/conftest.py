@@ -23,7 +23,8 @@ def pytest_make_parametrize_id(
     if isinstance(val, Iterable | Decimal | Path):
         return str(cast("object", val))
     if callable(val):
-        return val.__name__
+        name: object = getattr(val, "__name__", None)
+        return name if isinstance(name, str) else None
     return None
 
 
