@@ -30,6 +30,7 @@ unpinned. The `dev` group includes all groups for the complete local environment
 groups each independent job needs. Update npm development dependencies with
 `npm install --save-dev package-name` and commit both `package.json` and
 `package-lock.json`. Dependabot checks npm and GitHub Actions dependencies weekly.
+Dependabot security updates run independently when enabled in repository settings.
 
 ## Tests and checks
 
@@ -41,9 +42,10 @@ uv run pytest --cov
 ```
 
 The coverage report enforces the configured 100% minimum. `tools/linters.sh` runs Ruff,
-`basedpyright`, `codespell`, and Vale (errors only). `tools/formatters.sh` runs Ruff
-format, Prettier, `Taplo`, and sorts `.txt` files. These scripts apply formatting
-changes; review the resulting diff.
+`basedpyright`, `codespell`, and Vale (errors only). The spelling and prose checks
+respect Git's ignore rules. The lint script syncs Vale styles before checking, so it
+needs network access. `tools/formatters.sh` runs Ruff format, Prettier, `Taplo`, and
+sorts `.txt` files. These scripts apply formatting changes; review the resulting diff.
 
 `uv run prek run --all-files` runs the configured hooks against all files. The hooks
 include Ruff lint and format, `codespell`, `Taplo`, `basedpyright`, `.txt` sorting,
