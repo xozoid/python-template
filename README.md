@@ -19,10 +19,10 @@ Replace `new-project` with your distribution name and `new_project` with its Pyt
 import package name. Rename the `new_project/` directory, update the wheel package in
 `[tool.hatch.build.targets.wheel]`, and change `version-file` in
 `[tool.hatch.build.hooks.vcs]` to the renamed package's `_version.py` path. Adjust
-coverage and `basedpyright` paths in `pyproject.toml`. Update the project metadata
-there, including description, keywords, classifiers, Python support, and license as
-needed. Also change the npm package name in `package.json` and the PyPI project URL in
-`.github/workflows/publish.yml`.
+coverage, isolated test mapping, and `basedpyright` paths in `pyproject.toml`. Update
+the project metadata there, including description, keywords, classifiers, Python
+support, and license as needed. Also change the npm package name in `package.json` and
+the PyPI project URL in `.github/workflows/publish.yml`.
 
 For example, for distribution `sample-tool` and import package `sample_tool`, change the
 project name to `sample-tool`, rename the package directory to `sample_tool/`, and set
@@ -63,6 +63,7 @@ Common commands:
 ```sh
 uv run pytest
 uv run pytest --cov
+uv run pytest --iso
 tools/linters.sh
 tools/formatters.sh
 uv run prek run --all-files
