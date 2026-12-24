@@ -23,7 +23,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 
 [dependency-groups]
-coverage = ["pytest-cov==7.1.0", { include-group = "test" }]
+coverage = ["coverage-isolate==0.2.0", { include-group = "test" }]
 dev = [
   "build==1.6.1",
   { include-group = "coverage" },
@@ -57,6 +57,7 @@ show_missing = true
 
 [tool.coverage.run]
 branch = true
+omit = ["new_project/_version.py"]
 source = ["new_project"]
 
 [tool.sync-with-uv.repo-to-package]
