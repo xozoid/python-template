@@ -1,4 +1,4 @@
-name: Update Python dependencies
+name: Update dependencies
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: update-python-dependencies
+  group: update-dependencies
   cancel-in-progress: false
 
 jobs:
@@ -26,14 +26,16 @@ jobs:
       - name: Create pull request
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: automation/update-python-dependencies
-          commit-message: "chore: update Python dependencies"
-          title: "chore: update Python dependencies"
+          branch: automation/update-dependencies
+          commit-message: "chore: update Python dependencies and Vale"
+          title: "chore: update Python dependencies and Vale"
           body: |
-            Update Python dependency pins and the lockfile, and synchronize hook revisions.
+            Update Python dependency pins, the Vale release pin, and the lockfile, and
+            synchronize hook revisions.
 
             Approve the workflow runs on this pull request to run CI.
           add-paths: |
             pyproject.toml
             uv.lock
             .pre-commit-config.yaml
+            .vale.ini

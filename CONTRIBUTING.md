@@ -2,12 +2,12 @@
 
 ## Environment and dependencies
 
-Install Git, Python 3.12 or later, `uv`, Node.js 24 or later with npm, and Vale. Run
+Install Git, Python 3.12 or later, `uv`, and Node.js 24 or later with npm. Run
 `tools/env.sh` from any directory in the repository to sync the locked Python
-dependencies, install `prek` Git hooks, fetch Vale styles, run `npm ci`, and create
-`.env` and `.env.leave` if they aren't present. The script installs Vale when needed
-through a supported package manager. Use `tools/env.sh --upgrade` to upgrade Python
-dependencies before setup.
+dependencies, install `prek` Git hooks, download the Vale release pinned in `.vale.ini`
+to `.venv/bin/vale` if it's missing or outdated, fetch Vale styles, run `npm ci`, and
+create `.env` and `.env.leave` if they aren't present. Use `tools/env.sh --upgrade` to
+upgrade Python dependencies before setup.
 
 Add Python development dependencies to the appropriate group in `pyproject.toml`
 (`lint`, `spell`, `test`, `coverage`, `types`, `format`, `prek`, or the aggregate `dev`
@@ -60,18 +60,18 @@ packages in `uv.lock`; run it after changing hook revisions or relevant dependen
 then review and commit the lockfile changes.
 
 Run `python tools/update_dependencies.py` to update exact-pinned Python dependencies in
-the project and dependency groups. The script updates `pyproject.toml` and `uv.lock`
-through `uv`, resolving all exact pins together, formats the manifest, and runs the
-`sync-with-uv` hook. If the hook reports a failure, the script runs it again to verify
-any updates and reports an error if it still fails. Review the changes. This script
-doesn't update npm packages or GitHub Actions.
+the project and dependency groups, and the Vale release pin in `.vale.ini`. The script
+updates `pyproject.toml` and `uv.lock` through `uv`, resolving all exact pins together,
+formats the manifest, and runs the `sync-with-uv` hook. If the hook reports a failure,
+the script runs it again to verify any updates and reports an error if it still fails.
+Review the changes. This script doesn't update npm packages or GitHub Actions.
 
-The weekly **Update Python dependencies** workflow runs the dependency update script and
-opens or updates a pull request when it finds changes. It can also be started manually
-from the Actions tab. Enable **Allow GitHub Actions to create and approve pull
-requests** under repository settings, Actions, General, Workflow permissions. The
-workflow uses `GITHUB_TOKEN`, so approve the pull request's workflow runs to start CI.
-CI checks that `sync-with-uv` leaves tracked files unchanged on every pull request.
+The weekly **Update dependencies** workflow runs the dependency update script and opens
+or updates a pull request when it finds changes. It can also be started manually from
+the Actions tab. Enable **Allow GitHub Actions to create and approve pull requests**
+under repository settings, Actions, General, Workflow permissions. The workflow uses
+`GITHUB_TOKEN`, so approve the pull request's workflow runs to start CI. CI checks that
+`sync-with-uv` leaves tracked files unchanged on every pull request.
 
 ## Agent instructions and skills
 

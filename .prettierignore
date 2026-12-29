@@ -13,3 +13,6 @@ dist
 
 # Dependency lockfile
 uv.lock
+
+# Project test fixtures
+tests/data/
