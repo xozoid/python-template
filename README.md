@@ -42,21 +42,21 @@ tracks the template source, applied revision, and intentionally skipped changes.
 
 ## Development setup
 
-Install Git, Python 3.12 or later, [uv](https://docs.astral.sh/uv/), Node.js 24 or later
-with npm, and Vale. From the repository root, run:
+Install Git, Python 3.12 or later, [uv](https://docs.astral.sh/uv/), and Node.js 24 or
+later with npm. From the repository root, run:
 
 ```sh
 tools/env.sh
 ```
 
 The script synchronizes the locked Python dependencies, installs `prek` Git hooks,
-installs Vale if it's missing (using a supported system package manager), downloads Vale
-styles, installs npm dependencies with `npm ci`, and creates `.env` and `.env.leave` if
-absent. They're for [`autoenv`](https://github.com/hyperupcall/autoenv): `.env`
-activates the project virtual environment when you enter the repository, and
-`.env.leave` deactivates it when you leave. Existing files stay in place.
-`tools/env.sh --upgrade` first upgrades the Python lockfile, then syncs and performs the
-same setup.
+downloads the Vale release pinned in `.vale.ini` into `.venv/bin/vale` when it's missing
+or outdated, downloads Vale styles, installs npm dependencies with `npm ci`, and creates
+`.env` and `.env.leave` if absent. They're for
+[`autoenv`](https://github.com/hyperupcall/autoenv): `.env` activates the project
+virtual environment when you enter the repository, and `.env.leave` deactivates it when
+you leave. Existing files stay in place. `tools/env.sh --upgrade` first upgrades the
+Python lockfile, then syncs and performs the same setup.
 
 Common commands:
 
