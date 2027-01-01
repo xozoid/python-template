@@ -42,6 +42,13 @@ uv run pytest --cov
 uv run pytest --iso
 ```
 
+Fixture bundles live under `tests/fixtures/` and load through the root `conftest.py`.
+The `data_path` and `data` fixtures in `data.py` use files under `tests/data/`. The
+`utc`, `today`, `tomorrow`, and `month` fixtures in `clocks.py` return fixed values.
+Request `utc_frozen` to freeze the clock at `utc` with `time-machine` for one test. The
+minimum-runtime-dependency CI job installs the locked `test` dependency group while
+preserving the resolved runtime versions.
+
 The isolated coverage report enforces the configured 100% minimum for each source file
 using its mapped tests. Files normally map to corresponding test paths; configure
 exceptions under `[tool.coverage-isolate.test-paths]` in `pyproject.toml`. The aggregate
@@ -51,6 +58,20 @@ Ruff, `basedpyright`, `codespell`, and Vale (errors only). The spelling and pros
 respect Git's ignore rules. The lint script syncs Vale styles before checking, so it
 needs network access. `tools/formatters.sh` runs Ruff format, Prettier, `Taplo`, and
 sorts `.txt` files. These scripts apply formatting changes; review the resulting diff.
+
+Ruff owns lint diagnostics shared with `basedpyright`. The overrides in `pyproject.toml`
+name the corresponding Ruff rules; `basedpyright` keeps strict type checking enabled.
+Configure lint exceptions through Ruff, including its existing test exceptions for
+unused function parameters and private-member access. Keep these mappings aligned when
+changing either tool's rules or versions.
+
+Projects with optional dependencies should check both the base installation without
+extras and supported integrations with their extras installed. Include the relevant
+extras in the minimum-runtime-dependency job's install target, such as
+`".[integration]"`, and preserve the resolved versions when installing test tools.
+Verify that integration tests run in that job; skipped tests don't validate the extra.
+Keep the base installation check in a separate environment so test dependencies don't
+hide an undeclared runtime dependency.
 
 `uv run prek run --all-files` runs the configured hooks against all files. The hooks
 include Ruff lint and format, `codespell`, `Taplo`, `basedpyright`, `.txt` sorting,
@@ -83,6 +104,10 @@ extend or maintain skills by adding a narrowly scoped directory and a valid `SKI
 then updating its instructions when project workflows change. See the
 [Agent Skills specification](https://agentskills.io/specification) for the format.
 
+Fixture and test selection guidance lives in `.agents/skills/testing/SKILL.md`. Adapt
+the root instructions and repository skills when initializing a project, and keep setup
+and check commands in this guide.
+
 Projects created from this template should set the `Template-Revision` field in
 `.agents/skills/update-from-template/HISTORY.md` to the full upstream commit SHA used at
 adoption. For later updates, compare and migrate template changes while preserving local
@@ -95,9 +120,12 @@ changes; the skill instructions remain unchanged.
 Open a pull request against `main`. CI keeps checks in separate jobs: pytest on Python
 3.12 through 3.15, pytest against the lowest compatible runtime dependencies on Python
 3.12, Ruff, `basedpyright`, formatting (Ruff, Prettier, `Taplo`, text file sorting),
-spelling, Vale, coverage, and wheel installation and import validation on each supported
-Python version. Run the relevant local commands and ensure CI passes. Update tests and
-documentation when behavior or contributor instructions change.
+spelling, Vale, coverage, and wheel validation on each supported Python version. The
+wheel check runs outside the checkout in a clean environment and verifies the version,
+type marker, and a public API operation. During initialization, replace the placeholder
+operation with package behavior that also loads required resources when applicable. Run
+the relevant local commands and ensure CI passes. Update tests and documentation when
+behavior or contributor instructions change.
 
 ## Releases
 

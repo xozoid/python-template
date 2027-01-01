@@ -36,15 +36,10 @@ jobs:
           uv venv --python 3.12 .venv-minimum
           uv pip install --python .venv-minimum/bin/python --resolution lowest-direct .
           uv pip freeze --python .venv-minimum/bin/python > /tmp/minimum-constraints.txt
-      - name: Install locked pytest
+      - name: Install locked test dependencies
         run: |
-          PYTEST_VERSION=$(python -c "
-          import tomllib
-          with open('uv.lock', 'rb') as f:
-              lock = tomllib.load(f)
-          print(next(p['version'] for p in lock['package'] if p['name'] == 'pytest'))
-          ")
-          uv pip install --python .venv-minimum/bin/python --constraint /tmp/minimum-constraints.txt "pytest==$PYTEST_VERSION"
+          uv export --locked --only-group test --no-emit-project --format requirements-txt --output-file /tmp/test-requirements.txt
+          uv pip install --python .venv-minimum/bin/python --constraint /tmp/minimum-constraints.txt --requirement /tmp/test-requirements.txt
       - name: Verify minimum dependencies were preserved
         run: |
           uv pip freeze --python .venv-minimum/bin/python > /tmp/after.txt
@@ -143,8 +138,18 @@ jobs:
       - run: uv build
       - run: uv venv --no-project --python ${{ matrix.python-version }} /tmp/wheel-test
       - run: uv pip install --python /tmp/wheel-test/bin/python dist/*.whl
-      - name: Verify installed wheel import
+      - name: Verify installed wheel behavior
         run: |
           tmpdir=$(mktemp -d)
           cd "$tmpdir"
-          /tmp/wheel-test/bin/python -c "from importlib.metadata import version; import new_project; assert new_project.__version__ == version('new-project')"
+          /tmp/wheel-test/bin/python - <<'PY'
+          from importlib.metadata import version
+          from importlib.resources import files
+
+          import new_project
+          from new_project.dummy import answer
+
+          assert new_project.__version__ == version("new-project")
+          assert answer() == 42
+          assert files("new_project").joinpath("py.typed").is_file()
+          PY

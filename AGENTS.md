@@ -34,3 +34,12 @@ coverage requirements.
 
 In your report, state which checks you actually ran, their results, any failures, and
 any checks you could not run.
+
+## Repository skills
+
+Use the matching workflow in `.agents/skills/` for testing, dependency maintenance,
+releases, or template updates. Use `testing` when adding or updating tests or selecting
+verification for changed source, fixtures, or test helpers. During template adoption,
+follow the `project-initialization` skill; after adoption, remove that skill and its
+entry here. `CONTRIBUTING.md` is the canonical reference for setup and check commands;
+link to it rather than duplicating those steps.
