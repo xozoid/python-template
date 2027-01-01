@@ -34,6 +34,13 @@ history intact and do not create a commit unless the user requests one.
       package name.
 - [ ] Update CI and release workflow references for the package, Python versions, and
       chosen publishing target. Keep package metadata, lockfiles, CI, and hooks aligned.
+- [ ] If the project defines optional dependencies, test the base installation without
+      extras and each supported integration with its extras installed. Include those
+      extras in minimum-runtime-dependency checks, preserving the resolved versions when
+      installing test tools. Verify integration tests execute rather than silently skip.
+- [ ] Adapt root `AGENTS.md` project structure and contracts and the `testing` skill's
+      fixture and test-layout guidance to the adopted project. Remove stale template
+      descriptions and keep skill references aligned with the skills that remain.
 - [ ] Update npm package metadata in `package.json` and regenerate `package-lock.json`
       with npm when metadata or dependencies change.
 - [ ] Update README badges and repository URLs, plus any repository references in
@@ -41,7 +48,11 @@ history intact and do not create a commit unless the user requests one.
 - [ ] If publishing to PyPI, configure trusted publishing for the repository and
       publishing workflow. Review the `pypi` GitHub environment and workflow URL/name.
       Skip this step for projects that do not publish to PyPI.
-- [ ] Verify the renamed package builds and imports from the built wheel.
+- [ ] Verify the renamed package builds and imports from the built wheel. Replace the
+      placeholder `answer()` assertion in the wheel CI job with a meaningful public API
+      operation. Exercise required package data through that API when applicable, and
+      retain distribution-version validation. Run the check outside the checkout in a
+      clean environment so source files cannot hide missing wheel contents.
 - [ ] Run `tools/formatters.sh` and review its changes. Then run `tools/linters.sh`,
       `uv run pytest`, `uv run pytest --cov`, and `uv run pytest --iso`, following the
       commands in `CONTRIBUTING.md`. Fix any failures and rerun the affected checks

@@ -46,9 +46,18 @@ types = ["basedpyright==1.40.3", { include-group = "test" }]
 [tool.basedpyright]
 include = ["new_project", "tests"]
 pythonVersion = "3.12"
-typeCheckingMode = "strict"
 venv = ".venv"
 venvPath = "."
+
+# Ruff owns these lint diagnostics; keep strict type diagnostics enabled.
+reportAssertAlwaysTrue = "none"            # assert-tuple
+reportInvalidStringEscapeSequence = "none" # invalid-escape-sequence
+reportSelfClsParameterName = "none"        # class-method-receiver-not-named-cls, instance-method-receiver-not-named-self
+reportUndefinedVariable = "none"           # undefined-name
+reportUnusedImport = "none"                # unused-import
+reportUnusedVariable = "none"              # unused-variable
+reportWildcardImportFromLibrary = "none"   # star-import
+typeCheckingMode = "strict"
 
 [tool.coverage.report]
 fail_under = 100

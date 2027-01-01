@@ -143,8 +143,18 @@ jobs:
       - run: uv build
       - run: uv venv --no-project --python ${{ matrix.python-version }} /tmp/wheel-test
       - run: uv pip install --python /tmp/wheel-test/bin/python dist/*.whl
-      - name: Verify installed wheel import
+      - name: Verify installed wheel behavior
         run: |
           tmpdir=$(mktemp -d)
           cd "$tmpdir"
-          /tmp/wheel-test/bin/python -c "from importlib.metadata import version; import new_project; assert new_project.__version__ == version('new-project')"
+          /tmp/wheel-test/bin/python - <<'PY'
+          from importlib.metadata import version
+          from importlib.resources import files
+
+          import new_project
+          from new_project.dummy import answer
+
+          assert new_project.__version__ == version("new-project")
+          assert answer() == 42
+          assert files("new_project").joinpath("py.typed").is_file()
+          PY
