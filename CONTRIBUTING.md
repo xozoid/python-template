@@ -42,6 +42,13 @@ uv run pytest --cov
 uv run pytest --iso
 ```
 
+Fixture bundles live under `tests/fixtures/` and load through the root `conftest.py`.
+The `data_path` and `data` fixtures in `data.py` use files under `tests/data/`. The
+`utc`, `today`, `tomorrow`, and `month` fixtures in `clocks.py` return fixed values.
+Request `utc_frozen` to freeze the clock at `utc` with `time-machine` for one test. The
+minimum-runtime-dependency CI job installs the locked `test` dependency group while
+preserving the resolved runtime versions.
+
 The isolated coverage report enforces the configured 100% minimum for each source file
 using its mapped tests. Files normally map to corresponding test paths; configure
 exceptions under `[tool.coverage-isolate.test-paths]` in `pyproject.toml`. The aggregate
