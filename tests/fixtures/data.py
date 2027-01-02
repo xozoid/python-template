@@ -56,7 +56,7 @@ def _write_tree_files(root: Path, *files: WriteTreeFile) -> WriteTreeOutput:
         if isinstance(text, bytes):
             path.write_bytes(text)
         else:
-            text = textwrap.dedent(text.strip())
+            text = textwrap.dedent(text).strip()
             if text:
                 text += "\n"
             path.write_text(text, encoding="utf-8")
@@ -72,7 +72,7 @@ def write_tree(tmp_path: Path) -> WriteTree:
     Filenames accept relative strings or Paths. Absolute names and paths resolving
     outside the temporary root raise ValueError.
     Bare filenames create empty files.
-    Text is stripped, dedented, and given a final newline when nonempty; bytes are
+    Text is dedented, stripped, and given a final newline when nonempty; bytes are
     written unchanged. Parent directories are created.
 
     Returns:

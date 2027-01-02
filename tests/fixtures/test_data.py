@@ -46,12 +46,36 @@ def test_data_path_points_to_test_data(data_path: Path) -> None:
             id="relative-indentation",
         ),
         pytest.param(
-            ("sample", "\n    first\n        second\n"),
-            b"first\n        second\n",
+            (
+                "sample",
+                """
+                first
+                    second
+                """,
+            ),
+            b"first\n    second\n",
             id="dedented-text",
         ),
         pytest.param(
-            ("sample", "first\n  \nlast"),
+            (
+                "sample",
+                """\
+                first
+                    second
+                """,
+            ),
+            b"first\n    second\n",
+            id="dedented-text-without-leading-newline",
+        ),
+        pytest.param(
+            (
+                "sample",
+                """\
+                first
+
+                last
+                """,
+            ),
             b"first\n\nlast\n",
             id="blank-line",
         ),
