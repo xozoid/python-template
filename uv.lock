@@ -188,6 +188,7 @@ source = { editable = "." }
 coverage = [
     { name = "coverage-isolate" },
     { name = "pytest" },
+    { name = "pytest-castcheck" },
     { name = "time-machine" },
 ]
 dev = [
@@ -197,6 +198,7 @@ dev = [
     { name = "coverage-isolate" },
     { name = "prek" },
     { name = "pytest" },
+    { name = "pytest-castcheck" },
     { name = "ruff" },
     { name = "taplo" },
     { name = "time-machine" },
@@ -217,11 +219,13 @@ spell = [
 ]
 test = [
     { name = "pytest" },
+    { name = "pytest-castcheck" },
     { name = "time-machine" },
 ]
 types = [
     { name = "basedpyright" },
     { name = "pytest" },
+    { name = "pytest-castcheck" },
     { name = "time-machine" },
 ]
 
@@ -231,6 +235,7 @@ types = [
 coverage = [
     { name = "coverage-isolate", specifier = "==0.3.0" },
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-castcheck", specifier = "==0.1.0" },
     { name = "time-machine", specifier = "==3.6.0" },
 ]
 dev = [
@@ -240,6 +245,7 @@ dev = [
     { name = "coverage-isolate", specifier = "==0.3.0" },
     { name = "prek", specifier = "==0.6.2" },
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-castcheck", specifier = "==0.1.0" },
     { name = "ruff", specifier = "==0.17.8" },
     { name = "taplo", specifier = "==0.9.3" },
     { name = "time-machine", specifier = "==3.6.0" },
@@ -254,11 +260,13 @@ prek = [{ name = "prek", specifier = "==0.6.2" }]
 spell = [{ name = "codespell", specifier = "==2.4.3" }]
 test = [
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-castcheck", specifier = "==0.1.0" },
     { name = "time-machine", specifier = "==3.6.0" },
 ]
 types = [
     { name = "basedpyright", specifier = "==1.40.3" },
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-castcheck", specifier = "==0.1.0" },
     { name = "time-machine", specifier = "==3.6.0" },
 ]
 
@@ -346,6 +354,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
+name = "pytest-castcheck"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/76/5f/9da14f3326f0624ee3ad3170c16b1a9dc8fdcd4a7119ab5fe59ebf8d6a73/pytest_castcheck-0.1.0.tar.gz", hash = "sha256:8b7e3784c651ecf81164794506182710af96e9d1dcc2f8992cd91f4c99e98567", size = 55348, upload-time = "2027-01-02T02:44:35.581Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/82/002b5a8a92faea8f4d73c357308af8ea9f65f4ff6767ac1e4a8395bbe134/pytest_castcheck-0.1.0-py3-none-any.whl", hash = "sha256:514d216939d4a8d9fbec0df716f3c30433fa331c0078a64f50cc215a61d41f57", size = 7980, upload-time = "2027-01-02T02:44:34.539Z" },
 ]
 
 [[package]]

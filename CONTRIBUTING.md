@@ -42,6 +42,10 @@ uv run pytest --cov
 uv run pytest --iso
 ```
 
+The pytest-castcheck plugin checks executed `typing.cast` calls in the package and tests
+at runtime. The `tools/` directory is excluded because the plugin doesn't support its
+parameterized cast targets.
+
 Fixture bundles live under `tests/fixtures/` and load through the root `conftest.py`.
 The `data_path` and `data` fixtures in `data.py` use files under `tests/data/`. The
 `utc`, `today`, `tomorrow`, and `month` fixtures in `clocks.py` return fixed values.
