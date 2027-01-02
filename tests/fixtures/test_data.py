@@ -265,6 +265,23 @@ def test_write_tree_without_files(write_tree: WriteTree, tmp_path: Path) -> None
     assert list(root.iterdir()) == []
 
 
+@pytest.mark.parametrize("chdir", [None, False, True])
+@pytest.mark.parametrize("files", [(), ("sample",)])
+def test_write_tree_changes_directory_only_when_requested(
+    write_tree: WriteTree,
+    chdir: bool | None,
+    files: tuple[str, ...],
+) -> None:
+    original_directory = Path.cwd()
+
+    root, paths = (
+        write_tree(*files) if chdir is None else write_tree(*files, chdir=chdir)
+    )
+
+    assert Path.cwd() == (root if chdir else original_directory)
+    assert all(path.is_file() for path in paths)
+
+
 def test_write_tree_reuses_root_and_overwrites_files(
     write_tree: WriteTree,
     tmp_path: Path,
